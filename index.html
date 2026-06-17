@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mega Project</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    /* ===== GLOBAL ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* ===== NAVBAR ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #333;
+      color: white;
+      padding: 15px;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav ul li {
+      margin-left: 15px;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f4f4f4;
+      margin-top: 60px;
+    }
+
+    /* ===== CAROUSEL ===== */
+    .carousel-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 50px 0;
+    }
+
+    .carousel {
+      width: 500px;
+      overflow: hidden;
+    }
+
+    .image-container {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .image-container img {
+      width: 500px;
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .buttons-container {
+      display: flex;
+      justify-content: space-between;
+      width: 500px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .scroll-section {
+      text-align: center;
+      margin: 100px 0;
+    }
+
+    .box {
+      width: 200px;
+      height: 100px;
+      background: lightblue;
+      margin: 20px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: translateX(200%);
+      transition: transform 0.5s ease;
+    }
+
+    .box.show {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-container">
+    <h1 class="logo"><a href="#">My Website</a></h1>
+    <ul>
+      <li><a href="#" class="current">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <h1>Welcome To My Mega Project</h1>
+</div>
+
+<!-- ===== CAROUSEL ===== -->
+<section class="carousel-section">
+  <div class="carousel">
+    <div class="image-container" id="imgs">
+      <img src="https://picsum.photos/500?random=1">
+      <img src="https://picsum.photos/500?random=2">
+      <img src="https://picsum.photos/500?random=3">
+      <img src="https://picsum.photos/500?random=4">
+    </div>
+  </div>
+
+  <div class="buttons-container">
+    <button id="left">Prev</button>
+    <button id="right">Next</button>
+  </div>
+</section>
+
+<!-- ===== SCROLL SECTION ===== -->
+<section class="scroll-section">
+  <h1>Scroll Animation</h1>
+
+  <div class="box">Content</div>
+  <div class="box">Content</div>
+  <div class="box">Content</div>
+  <div class="box">Content</div>
+  <div class="box">Content</div>
+</section>
+
+<script>
+  // ===== CAROUSEL =====
+  const imgs = document.getElementById('imgs');
+  const leftBtn = document.getElementById('left');
+  const rightBtn = document.getElementById('right');
+
+  let idx = 0;
+
+  function updateImg() {
+    imgs.style.transform = `translateX(${-idx * 500}px)`;
+  }
+
+  rightBtn.addEventListener('click', () => {
+    idx++;
+    if (idx > 3) idx = 0;
+    updateImg();
+  });
+
+  leftBtn.addEventListener('click', () => {
+    idx--;
+    if (idx < 0) idx = 3;
+    updateImg();
+  });
+
+  // ===== SCROLL ANIMATION =====
+  const boxes = document.querySelectorAll('.box');
+
+  window.addEventListener('scroll', checkBoxes);
+
+  function checkBoxes() {
+    const triggerBottom = window.innerHeight * 0.8;
+
+    boxes.forEach(box => {
+      const boxTop = box.getBoundingClientRect().top;
+
+      if (boxTop < triggerBottom) {
+        box.classList.add('show');
+      } else {
+        box.classList.remove('show');
+      }
+    });
+  }
+
+  checkBoxes();
+</script>
+
+</body>
+</html>
